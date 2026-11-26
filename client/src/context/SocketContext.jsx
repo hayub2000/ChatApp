@@ -15,7 +15,7 @@ export function SocketProvider({ children }) {
   useEffect(() => {
     if (!userId) return;
 
-    const s = io("http://localhost:5000", {
+    const s = io(import.meta.env.VITE_SOCKET_URL || "http://localhost:5000",  {
       auth: { token: localStorage.getItem("token") },
     });
 
